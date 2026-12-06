@@ -18,9 +18,16 @@ A complete online clothing shop: customers browse, search and filter products, k
 |---|---|
 | ![Home](docs/screenshots/home.png) | ![Dark mode](docs/screenshots/home-dark.png) |
 | ![Collection with filters](docs/screenshots/collection.png) | ![Product with reviews](docs/screenshots/product.png) |
-| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Admin products](docs/screenshots/admin-products.png) |
 
-(Images live in `docs/screenshots/`, see the README there for the file names.)
+| Wishlist | Admin dashboard |
+|---|---|
+| ![Wishlist](docs/screenshots/wishlist.png) | ![Admin dashboard](docs/screenshots/admin-dashboard.png) |
+| ![Admin products](docs/screenshots/admin-products.png) | ![Admin orders](docs/screenshots/admin-orders.png) |
+
+API documentation (Swagger UI at `/docs`):
+
+![Swagger UI](docs/screenshots/swagger.png)
+
 
 ## Highlights
 
@@ -71,7 +78,7 @@ npm run seed:data     # 45 products with generated images, a demo customer and 4
 npm run seed:reset    # wipe products/orders/reviews and seed again
 ```
 
-Demo customer: `demo@forever.test` / `Demo@1234`. The admin logs in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from your `.env`. The seed refuses to run in production.
+Demo customer: `demo@example.com` / `Demo@1234`. The admin logs in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from your `.env`. The seed refuses to run in production.
 
 **Upgrading an existing database:** products created before stock tracking have no `stock` and cannot be sold. Run `npm run backfill:stock` once (optional argument: units, default 20).
 

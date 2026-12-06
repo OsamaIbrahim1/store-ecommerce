@@ -1,14 +1,10 @@
-# Screenshots
+Screenshots linked from the main README. Generate them from the real app (API with seeded data, storefront on :5173, admin on :5174):
 
-Run `npm run seed:data` in `backend/`, start the three apps, then save PNGs here with these names:
+```powershell
+cd frontend
+npx playwright install chromium     # once
+$env:ADMIN_EMAIL="your-admin-email"; $env:ADMIN_PASSWORD="your-admin-password"
+npm run screenshots
+```
 
-| File | What to capture |
-|---|---|
-| `home.png` | Storefront home page (light) |
-| `home-dark.png` | Home page in dark mode |
-| `collection.png` | /collection with a few filters selected |
-| `product.png` | A product page with reviews |
-| `admin-dashboard.png` | Admin dashboard with the charts |
-| `admin-products.png` | Admin products table |
-
-Tip: window 1440 wide, Windows `Win + Shift + S`, or Chrome DevTools > Ctrl+Shift+P > "Capture full size screenshot".
+Files: home.png, home-dark.png, collection.png, product.png, wishlist.png, admin-dashboard.png, admin-products.png, admin-orders.png, swagger.png

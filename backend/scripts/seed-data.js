@@ -15,7 +15,7 @@ if (process.env.NODE_ENV === "production") {
   process.exit(1);
 }
 
-const DEMO = { name: "Demo Customer", email: "demo@forever.test", password: "Demo@1234" };
+const DEMO = { name: "Demo Customer", email: "demo@example.com", password: "Demo@1234" };
 const reset = process.argv.includes("--reset");
 
 // deterministic "random" so every run produces the same shop

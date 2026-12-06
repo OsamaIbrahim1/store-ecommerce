@@ -1,8 +1,8 @@
 // @ts-check
 import { test, expect } from '@playwright/test'
 
-// Needs the demo data: `npm run seed:data` in backend/ (customer demo@forever.test / Demo@1234).
-const DEMO = { email: 'demo@forever.test', password: 'Demo@1234' }
+// Needs the demo data: `npm run seed:data` in backend/ (customer demo@example.com / Demo@1234).
+const DEMO = { email: 'demo@example.com', password: 'Demo@1234' }
 
 async function login(page) {
   await page.goto('/login')

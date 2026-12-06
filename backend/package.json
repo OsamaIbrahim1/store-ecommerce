@@ -16,7 +16,7 @@
     "seed:reset": "node scripts/seed-data.js --reset",
     "backfill:stock": "node scripts/backfill-stock.js"
   },
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.1",
