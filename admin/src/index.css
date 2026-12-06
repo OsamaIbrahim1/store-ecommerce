@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: space separated RGB so Tailwind can add opacity. */
+:root {
+  --c-bg: 247 247 249;
+  --c-surface: 255 255 255;
+  --c-subtle: 241 242 246;
+  --c-line: 226 228 234;
+  --c-fg: 24 24 32;
+  --c-muted: 107 112 128;
+  --c-primary: 190 70 120;
+  --c-primary-fg: 255 255 255;
+  --c-success: 22 150 90;
+  --c-warning: 202 138 4;
+  --c-danger: 220 53 69;
+  --c-info: 37 99 235;
+  color-scheme: light;
+}
+.dark {
+  --c-bg: 14 15 20;
+  --c-surface: 23 25 33;
+  --c-subtle: 33 36 47;
+  --c-line: 46 50 64;
+  --c-fg: 236 237 242;
+  --c-muted: 150 155 172;
+  --c-primary: 232 118 166;
+  --c-primary-fg: 24 12 18;
+  --c-success: 52 199 130;
+  --c-warning: 245 180 40;
+  --c-danger: 248 105 120;
+  --c-info: 96 150 250;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { font-family: Outfit, system-ui, sans-serif; }
+  body { @apply bg-bg text-fg antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-bg; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted/70 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25 disabled:opacity-60; }
+  .label { @apply mb-1.5 block text-sm font-medium text-fg; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-primary text-primary-fg hover:opacity-90; }
+  .btn-outline { @apply btn border border-line bg-surface text-fg hover:bg-subtle; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .btn-icon { @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-subtle hover:text-fg; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+  .td { @apply px-4 py-3 text-sm; }
+  .skeleton { @apply animate-pulse rounded-md bg-subtle; }
+}

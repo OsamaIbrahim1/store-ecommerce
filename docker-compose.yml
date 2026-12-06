@@ -1,0 +1,23 @@
+# Local stack: MongoDB + API. The two Vite apps run with `npm run dev` (see README).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file: ./backend/.env
+    environment:
+      CONNECTION_URL_HOST: mongodb://mongo:27017/forever
+    ports:
+      - "4000:4000"
+
+volumes:
+  mongo-data:

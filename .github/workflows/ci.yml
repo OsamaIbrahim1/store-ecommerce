@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      TEST_MONGO_URL: mongodb://127.0.0.1:27017/forever_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Switch to `npm ci` (and add `cache: npm`) once package-lock.json is committed.
+      - run: npm install
+      - run: npm test
+
+  frontend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [frontend, admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_BACKEND_URL: https://api.example.com
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    env:
+      CONNECTION_URL_HOST: mongodb://127.0.0.1:27017/forever_e2e
+      REDIS_URL: redis://127.0.0.1:6379
+      JWT_SECRET: ci-only-jwt-secret-value-123456
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: Admin@12345
+      CORS_ORIGINS: http://localhost:5173
+      PORT: "4000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Start the API with seeded data
+        working-directory: backend
+        run: |
+          npm install
+          npm run seed:data
+          nohup npm start > api.log 2>&1 &
+          npx --yes wait-on http://localhost:4000/health/ready
+      - name: Install the storefront and Playwright
+        working-directory: frontend
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Run the browser tests
+        working-directory: frontend
+        run: npm run test:e2e
+        env:
+          VITE_BACKEND_URL: http://localhost:4000
+      - name: Upload report and API log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-debug
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+            backend/api.log
