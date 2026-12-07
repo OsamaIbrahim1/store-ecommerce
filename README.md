@@ -1,6 +1,6 @@
 # Forever: clothing store (MERN + Stripe) with admin panel
 
-[![CI](https://github.com/OsamaIbrahim1/forever-ecommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/OsamaIbrahim1/forever-ecommerce/actions/workflows/ci.yml)
+[![CI](https://github.com/OsamaIbrahim1/store-ecommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/OsamaIbrahim1/store-ecommerce/actions/workflows/ci.yml)
 
 A complete online clothing shop: customers browse, search and filter products, keep a cart, and pay by **card (Stripe)** or **cash on delivery**; a separate **admin panel** manages products and moves orders through their lifecycle.
 
